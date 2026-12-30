@@ -6,7 +6,7 @@ client = docker.DockerClient(base_url='unix://var/run/docker.sock')
 v = {'/var/run/docker.sock': {'bind':'/var/run/docker.sock', 'mode':'ro'}}
 e = {'CUP_IGNORE_UPDATE_TYPE': 'major'}
 j = client.containers.run('ghcr.io/sergi0g/cup', volumes=v, environment=e, detach=False, stdout=True, command='check -r')
-tag_bl = ("redis:7.2-alpine", "getmeili/meilisearch:v1.12.8", "postgis:17-3.5-alpine")
+tag_bl = ("redis:7.2-alpine", "getmeili/meilisearch:v1.12.8", "postgis/postgis:17-3.5-alpine")
 
 ps = client.containers.list()
 
